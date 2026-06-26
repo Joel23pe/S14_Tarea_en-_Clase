@@ -1,0 +1,574 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f4f4;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: #17cce4;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.3rem;
+}
+
+#menuBtn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+/* ===== MENÚ HAMBURGUESA ===== */
+#menu {
+    display: none;
+    background: #333;
+    padding: 10px 0;
+}
+
+#menu.active {
+    display: block;
+}
+
+#menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#menu ul li {
+    padding: 14px 20px;
+    color: white;
+    border-bottom: 1px solid #444;
+    cursor: pointer;
+    transition: background 0.3s, border-left 0.3s;
+}
+
+#menu ul li:hover {
+    background: #444;
+}
+
+#menu ul li.active {
+    background: rgba(255, 255, 255, 0.15);
+    border-left: 4px solid #17cce4;
+}
+
+/* ===== TARJETAS ===== */
+.card {
+    background: white;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 5px rgba(128, 128, 128, 0.2);
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* ===== ÁREA TÁCTIL ===== */
+#touchArea {
+    margin-top: 15px;
+    padding: 40px;
+    background: #e0e0e0;
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.3s;
+    font-weight: 500;
+}
+
+#touchArea:active {
+    background: #ccc;
+}
+
+#resultado {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    background: #f0f0f0;
+    text-align: center;
+    font-weight: bold;
+    min-height: 40px;
+    transition: background 0.3s;
+}
+
+/* ===== BOTÓN MODO OSCURO ===== */
+#themeBtn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background: #17cce4;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#themeBtn:hover {
+    background: #13b0c7;
+}
+
+/* ===== BOTÓN FAB ===== */
+#fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    font-size: 30px;
+    background: #ff5722;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+}
+
+#fab:hover {
+    transform: scale(1.1);
+}
+
+/* ============================================================
+   CONTENIDO DE PÁGINAS (Componentes, Gestos, Configuración)
+   ============================================================ */
+
+/* ===== COMPONENTES ===== */
+.component-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 12px;
+}
+
+.component-list li {
+    padding: 10px 12px;
+    margin: 4px 0;
+    background: #f5f5f5;
+    border-radius: 8px;
+    transition: background 0.3s;
+    font-size: 0.95rem;
+}
+
+.component-list li:hover {
+    background: #e3f2fd;
+}
+
+/* ===== GESTOS ===== */
+.gestos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.gesto-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f5f5f5;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.gesto-item:hover {
+    background: #e3f2fd;
+}
+
+.gesto-icon {
+    font-size: 1.5rem;
+    min-width: 36px;
+    text-align: center;
+}
+
+.gesto-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.gesto-item strong {
+    font-size: 0.9rem;
+}
+
+.gesto-item span {
+    font-size: 0.75rem;
+    color: #777;
+}
+
+.gesto-tip {
+    margin-top: 15px;
+    padding: 12px 15px;
+    background: #e3f2fd;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    border-left: 4px solid #17cce4;
+}
+
+/* ===== CONFIGURACIÓN ===== */
+.config-list {
+    margin-top: 12px;
+}
+
+.config-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.config-item:last-child {
+    border-bottom: none;
+}
+
+.config-item strong {
+    font-size: 0.95rem;
+}
+
+.config-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #17cce4;
+    color: white;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.3s;
+}
+
+.config-btn:hover {
+    background: #13b0c7;
+}
+
+.config-btn.green {
+    background: #4CAF50;
+}
+
+.config-btn.green:hover {
+    background: #388E3C;
+}
+
+/* ===== TOGGLE SWITCH ===== */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 26px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #ccc;
+    border-radius: 26px;
+    transition: 0.3s;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+input:checked + .slider {
+    background: #17cce4;
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+/* ===== CONTROLES DE FUENTE ===== */
+.font-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.font-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.font-btn:hover {
+    background: #f0f0f0;
+}
+
+.font-size {
+    min-width: 40px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* ===== SELECT ===== */
+.config-select {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* ============================================================
+   MODO OSCURO
+   ============================================================ */
+.dark {
+    background: #222;
+    color: white;
+}
+
+.dark header {
+    background: #111;
+}
+
+.dark .card {
+    background: #333;
+    color: white;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.dark .card p {
+    color: #ccc;
+}
+
+.dark #touchArea {
+    background: #444;
+    color: white;
+}
+
+.dark #touchArea:active {
+    background: #555;
+}
+
+.dark #resultado {
+    background: #444;
+    color: white;
+}
+
+.dark #themeBtn {
+    background: #555;
+    color: white;
+}
+
+.dark #themeBtn:hover {
+    background: #666;
+}
+
+.dark #menu {
+    background: #111;
+}
+
+.dark #menu ul li {
+    border-bottom: 1px solid #333;
+}
+
+.dark #menu ul li:hover {
+    background: #222;
+}
+
+.dark .component-list li {
+    background: #444;
+    color: white;
+}
+
+.dark .component-list li:hover {
+    background: #555;
+}
+
+.dark .gesto-item {
+    background: #444;
+    color: white;
+}
+
+.dark .gesto-item:hover {
+    background: #555;
+}
+
+.dark .gesto-item span {
+    color: #aaa;
+}
+
+.dark .gesto-tip {
+    background: #1a3a4a;
+    border-left-color: #17cce4;
+}
+
+.dark .config-item {
+    border-bottom-color: #444;
+}
+
+.dark .config-btn {
+    background: #555;
+    color: white;
+}
+
+.dark .config-btn:hover {
+    background: #666;
+}
+
+.dark .font-btn {
+    background: #444;
+    color: white;
+    border-color: #555;
+}
+
+.dark .font-btn:hover {
+    background: #555;
+}
+
+.dark .config-select {
+    background: #444;
+    color: white;
+    border-color: #555;
+}
+
+.dark .slider {
+    background: #555;
+}
+
+.dark input:checked + .slider {
+    background: #17cce4;
+}
+
+/* ============================================================
+   RESPONSIVE TABLET (min-width: 768px)
+   ============================================================ */
+@media (min-width: 768px) {
+    main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .card {
+        margin: 0;
+    }
+
+    /* Las páginas ocultas ocupan todo el ancho */
+    .page-content {
+        grid-column: 1 / -1;
+    }
+
+    /* Menú horizontal */
+    #menu {
+        display: block !important;
+        background: #17cce4;
+        padding: 0;
+    }
+
+    #menu ul {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        padding: 10px 20px;
+    }
+
+    #menu ul li {
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+    }
+
+    #menu ul li:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    #menu ul li.active {
+        background: rgba(255, 255, 255, 0.25);
+        border-left: none;
+    }
+
+    #menuBtn {
+        display: none;
+    }
+
+    .dark #menu {
+        background: #111;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE ESCRITORIO (min-width: 1024px)
+   ============================================================ */
+@media (min-width: 1024px) {
+    main {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .page-content {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ============================================================
+   MEJORAS PARA MÓVILES
+   ============================================================ */
+@media (max-width: 599px) {
+    .gestos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .config-item {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .config-item strong {
+        width: 100%;
+    }
+
+    .font-controls {
+        margin-left: auto;
+    }
+}

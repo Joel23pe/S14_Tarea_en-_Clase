@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Mobile UX Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== ENCABEZADO ===== -->
+    <header>
+        <h1>Mobile UX Demo</h1>
+        <button id="menuBtn">≡</button>
+    </header>
+
+    <!-- ===== MENÚ LATERAL ===== -->
+    <nav id="menu">
+        <ul>
+            <li data-page="inicio">🏠 Inicio</li>
+            <li data-page="componentes">🧩 Componentes</li>
+            <li data-page="gestos">👆 Gestos</li>
+            <li data-page="configuracion">⚙️ Configuración</li>
+        </ul>
+    </nav>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main>
+        <!-- TARJETA 1: BIENVENIDO (siempre visible) -->
+        <section class="card" id="page-inicio">
+            <h2>Bienvenido</h2>
+            <p>Aplicación demostrativa de interfaces móviles.</p>
+        </section>
+
+        <!-- TARJETA 2: PRUEBA DE GESTOS (siempre visible) -->
+        <section class="card" id="touchSection">
+            <h2>Prueba de Gestos</h2>
+            <div id="touchArea">
+                Toca aquí
+            </div>
+            <p id="resultado">Has realizado un TAP</p>
+        </section>
+
+        <!-- TARJETA 3: MODO OSCURO (siempre visible) -->
+        <section class="card">
+            <h2>Modo Oscuro</h2>
+            <button id="themeBtn">Cambiar Tema</button>
+        </section>
+
+        <!-- ===== PÁGINAS OCULTAS (se muestran al hacer clic en el menú) ===== -->
+        
+        <!-- PÁGINA: COMPONENTES (oculta por defecto) -->
+        <section class="card page-content" id="page-componentes" style="display: none;">
+            <h2>🧩 Componentes Móviles</h2>
+            <p>Elementos esenciales para interfaces móviles:</p>
+            <ul class="component-list">
+                <li>📱 <strong>Barra de navegación</strong> - Acceso rápido a secciones</li>
+                <li>🔘 <strong>Botones táctiles</strong> - Con tamaño mínimo de 44px</li>
+                <li>📋 <strong>Tarjetas (Cards)</strong> - Organización de contenido</li>
+                <li>➕ <strong>Botón FAB</strong> - Acción principal flotante</li>
+                <li>📊 <strong>Barras de progreso</strong> - Feedback visual</li>
+                <li>🔽 <strong>Menú desplegable</strong> - Opciones adicionales</li>
+                <li>📱 <strong>Diseño responsive</strong> - Adaptación a diferentes pantallas</li>
+            </ul>
+        </section>
+
+        <!-- PÁGINA: GESTOS (oculta por defecto) -->
+        <section class="card page-content" id="page-gestos" style="display: none;">
+            <h2>👆 Gestos Táctiles</h2>
+            <p>Patrones de interacción en dispositivos móviles:</p>
+            <div class="gestos-grid">
+                <div class="gesto-item">
+                    <span class="gesto-icon">👆</span>
+                    <div>
+                        <strong>Tap</strong>
+                        <span>Tocar una vez para seleccionar</span>
+                    </div>
+                </div>
+                <div class="gesto-item">
+                    <span class="gesto-icon">👆👆</span>
+                    <div>
+                        <strong>Doble Tap</strong>
+                        <span>Dos toques rápidos (zoom)</span>
+                    </div>
+                </div>
+                <div class="gesto-item">
+                    <span class="gesto-icon">🔄</span>
+                    <div>
+                        <strong>Deslizar (Swipe)</strong>
+                        <span>Movimiento horizontal/vertical</span>
+                    </div>
+                </div>
+                <div class="gesto-item">
+                    <span class="gesto-icon">🤏</span>
+                    <div>
+                        <strong>Pellizcar (Pinch)</strong>
+                        <span>Acercar/alejar con dos dedos</span>
+                    </div>
+                </div>
+                <div class="gesto-item">
+                    <span class="gesto-icon">⏳</span>
+                    <div>
+                        <strong>Mantener (Long Press)</strong>
+                        <span>Presionar prolongado</span>
+                    </div>
+                </div>
+                <div class="gesto-item">
+                    <span class="gesto-icon">🔄</span>
+                    <div>
+                        <strong>Arrastrar (Drag)</strong>
+                        <span>Mover elementos en pantalla</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gesto-tip">
+                💡 <strong>Prueba:</strong> Toca el área gris de la tarjeta "Prueba de Gestos" para probar el gesto <strong>TAP</strong>
+            </div>
+        </section>
+
+        <!-- PÁGINA: CONFIGURACIÓN (oculta por defecto) -->
+        <section class="card page-content" id="page-configuracion" style="display: none;">
+            <h2>⚙️ Configuración</h2>
+            <p>Opciones de personalización para la experiencia móvil:</p>
+            
+            <div class="config-list">
+                <!-- Opción 1: Modo oscuro -->
+                <div class="config-item">
+                    <span><strong>🌙 Modo oscuro</strong></span>
+                    <button class="config-btn" id="themeBtnConfig">Cambiar</button>
+                </div>
+                
+                <!-- Opción 2: Notificaciones -->
+                <div class="config-item">
+                    <span><strong>🔔 Notificaciones</strong></span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <!-- Opción 3: Tamaño de fuente -->
+                <div class="config-item">
+                    <span><strong>📱 Tamaño de fuente</strong></span>
+                    <div class="font-controls">
+                        <button class="font-btn">A-</button>
+                        <span class="font-size">16px</span>
+                        <button class="font-btn">A+</button>
+                    </div>
+                </div>
+                
+                <!-- Opción 4: Idioma -->
+                <div class="config-item">
+                    <span><strong>🌐 Idioma</strong></span>
+                    <select class="config-select">
+                        <option>Español</option>
+                        <option>English</option>
+                        <option>Português</option>
+                    </select>
+                </div>
+                
+                <!-- Opción 5: Modo datos -->
+                <div class="config-item">
+                    <span><strong>📊 Modo datos</strong></span>
+                    <button class="config-btn green">Ahorro</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== BOTÓN FLOTANTE ===== -->
+    <button id="fab">+</button>
+
+    <script src="javascript.js"></script>
+</body>
+</html>
